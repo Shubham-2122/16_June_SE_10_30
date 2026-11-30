@@ -1,20 +1,18 @@
 import React, { useEffect } from 'react'
 import Header from '../Comane/Header'
 import { useDispatch, useSelector } from 'react-redux'
-import { adminread } from '../Slice/adminSlice'
+import { useGetAdminQuery } from '../Slice/adminApi';
+import { Link } from 'react-router-dom';
 
 function AdminManage() {
 
-    const { loading, admins } = useSelector((state) => state.admins)
-
-    // console.log(loading)
-    // console.log(users)
-
-    const dispatch = useDispatch()
-
-    useEffect(() => {
-        dispatch(adminread())
-    }, [])
+    const {
+        data,
+        isLoading,
+        isError,
+        error,
+        refetch
+    } = useGetAdminQuery();
 
     return (
         <div>
@@ -31,22 +29,21 @@ function AdminManage() {
                     </thead>
                     <tbody>
                         {
-                            admins && admins.map((data) => {
-                                console.log(data)
+                            data && data.map((test) => {
+                                console.log(test)
                                 return (
                                     <tr>
-                                        <th scope="row">{data.id}</th>
-                                        <td>{data.name}</td>
-                                        <td>{data.email}</td>
+                                        <td>{test.id}</td>
+                                        <td>{test.name}</td>
+                                        <td>{test.email}</td>
                                         <td>
                                             <button className='btn btn-info'>View</button>
-                                            <button className='btn btn-success mx-2'>Edit</button>
-                                            <button className='btn btn-danger'>delete</button>
+                                            <Link className='btn btn-success mx-2'  >Edit</Link>
+                                            <button className='btn btn-danger' >delete</button>
                                         </td>
                                     </tr>
-
                                 )
-                            })                                          
+                            })
                         }
                     </tbody>
                 </table>

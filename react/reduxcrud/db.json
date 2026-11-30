@@ -34,6 +34,16 @@
       "name": "subadmin",
       "email": "admin@gmail.com",
       "password": "21312"
+    },
+    {
+      "name": "shubham ",
+      "email": "shubhamjadav.tops@gmail.com",
+      "id": "-u_k0KmxYDA"
+    },
+    {
+      "name": "ketan",
+      "email": "ketan@gmail.com",
+      "id": "dWEIMlnN7zA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
